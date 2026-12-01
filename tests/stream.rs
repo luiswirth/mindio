@@ -43,7 +43,13 @@ fn an_open_item_is_in_new_and_whole_once_its_writer_lets_go() {
     0
   );
   drop(writer);
-  assert!(whole(&path).unwrap());
+  // A process another test spawns holds a copy of the writer's lock until it execs, which
+  // takes a while under load.
+  let start = Instant::now();
+  while !whole(&path).unwrap() {
+    assert!(start.elapsed() < Duration::from_secs(60), "never whole");
+    thread::sleep(Duration::from_millis(10));
+  }
   assert_eq!(fs::read(&path).unwrap(), b"hel");
 }
 
