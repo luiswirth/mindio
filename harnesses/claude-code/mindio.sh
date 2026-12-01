@@ -32,11 +32,12 @@ SessionStart)
       "$cwd" "$session" >"$mindio/resume.tmp"
     mv "$mindio/resume.tmp" "$mindio/resume"
   fi
-  # The nearest ancestor that is Claude Code itself, whose end ends the session.
+  # The nearest ancestor that is Claude Code itself, whose end ends the session; Nix's wrapper
+  # names its process .claude-wrapped.
   pid=$PPID
   while [ "$pid" -gt 1 ]; do
     case "$(ps -o comm= -p "$pid")" in
-    claude | */claude) break ;;
+    claude | */claude | .claude-wrapped | */.claude-wrapped) break ;;
     esac
     pid=$(ps -o ppid= -p "$pid" | tr -d ' ')
   done
