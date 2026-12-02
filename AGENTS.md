@@ -112,7 +112,7 @@ At a session's start, the wiring makes the agent's IO, `MINDIO` where it was sta
 
 - Interrupts in Claude Code: nothing cuts off its step, so an interrupt only wakes it; and model-subs, with Claude Code behind it, can't take one cleanly, since Claude Code keeps its own partial reply.
 - To be named better: the inbox and the outbox, as one pair. Luis: "Entweder heißen beide Inbox und Outbox oder wir finden für beide bessere Begriffe."
-- Claude Code: its hooks are ignored on Luis's machines, whose managed settings allow only managed hooks, so wiring them goes through `dothome`; a `Stop` hook with `asyncRewake` might wake an idle agent, untested; it holds no awake lock, since no hook lasts a turn.
+- Claude Code: its hooks are ignored on Luis's machines, whose managed settings allow only managed hooks, so wiring them goes through `dothome`; real waking, idle or busy, may come through its cross-session messaging socket (luiswirth/mindio#4); it holds no awake lock, since no hook lasts a turn.
 - An interactive session resumed by hand while the waker runs its resume is two minds on one session: the locks exclude only the waker.
 - A `wait` outlives a harness killed with SIGKILL, and then answers the next mind's wakes.
 - The awake lock excludes only the waker: pi's extension starts its turn without waiting for the lock, and a waker killed alone, not with its process group, frees the lock while its run goes on.
