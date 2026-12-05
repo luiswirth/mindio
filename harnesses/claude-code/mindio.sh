@@ -45,7 +45,9 @@ SessionStart)
     mindio asleep --pid "$pid" </dev/null >/dev/null 2>&1 &
   fi
   # Claude Code wakes no idle session itself: a background wait does.
-  waiting="While you idle, \`mindio wait && mindio take\` as a background command wakes you as you are woken; run it again after it ends. Once your session has ended, a wake resumes it."
+  # The waiter takes nothing itself: restarting it is a tool call, after which this hook gives
+  # what is new as context, so it can't be lost in the output of a background command.
+  waiting="While you idle, \`mindio wait\` as a background command wakes you as you are woken; run it again after it ends, and what is new is given to you with that call. Once your session has ended, a wake resumes it."
   case "$(field source)" in
   startup) context="$(mindio brief)
 
