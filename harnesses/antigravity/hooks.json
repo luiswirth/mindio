@@ -1,0 +1,18 @@
+{
+	"mindio": {
+		"SessionStart": [
+			{
+				"type": "command",
+				"command": "/path/to/mindio/harnesses/antigravity/mindio.sh",
+				"timeout": 10
+			}
+		],
+		"PreInvocation": [
+			{
+				"type": "command",
+				"command": "/path/to/mindio/harnesses/antigravity/mindio.sh",
+				"timeout": 10
+			}
+		]
+	}
+}
