@@ -48,7 +48,12 @@
       mindio = pkgs.rustPlatform.buildRustPackage {
         pname = "mindio";
         inherit ((pkgs.lib.importTOML ./Cargo.toml).package) version;
-        src = ./.;
+        # Only what the crate builds from, so a change to a harness's wiring
+        # rebuilds nothing, and restarts no waker.
+        src = pkgs.lib.fileset.toSource {
+          root = ./.;
+          fileset = pkgs.lib.fileset.unions [./Cargo.toml ./Cargo.lock ./src ./tests];
+        };
         cargoLock.lockFile = ./Cargo.lock;
         meta.mainProgram = "mindio";
       };

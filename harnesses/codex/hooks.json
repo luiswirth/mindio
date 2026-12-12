@@ -1,0 +1,37 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/path/to/mindio/harnesses/codex/mindio.sh",
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"UserPromptSubmit": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/path/to/mindio/harnesses/codex/mindio.sh",
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/path/to/mindio/harnesses/codex/mindio.sh",
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}
